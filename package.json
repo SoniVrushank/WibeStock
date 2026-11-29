@@ -1,0 +1,15 @@
+{
+  "name": "wibestocks-data-hub",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0",
+    "fast-xml-parser": "^5.0.0"
+  },
+  "scripts": {
+    "check": "node --check public/app.js && node --check netlify/functions/collect.mjs && node scripts/check.mjs"
+  }
+}
