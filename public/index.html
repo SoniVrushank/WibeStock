@@ -1,3 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Markets | WibeStocks</title><meta name="description" content="WibeStocks NSE equity screener, market data sources and watchlist."><meta property="og:title" content="Markets | WibeStocks"><meta property="og:description" content="WibeStocks NSE equity screener, market data sources and watchlist."><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body><header><div class="frame"><a class="brand" href="/"><img src="/icon.svg" alt="">WibeStocks</a><nav aria-label="Main navigation"><a href="/">Markets</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav></div></header><main class="frame"><section class="hero"><h1>Market desk</h1><p class="muted">Search NSE equities, track favourites and inspect completed 5-minute candles.</p><form id="access" class="controls"><label for="key">Private feed key</label><input id="key" type="password" autocomplete="off" required><button class="primary">Connect</button><button type="button" id="disconnect">Disconnect</button></form><p id="status" role="status">Loading stock catalogue…</p></section>
-<div class="layout"><section class="card"><div class="line"><h2>Stocks</h2><span id="total" class="tag"></span></div><div class="controls"><input id="search" aria-label="Search stocks" placeholder="Search symbol or company"><label><input id="only" type="checkbox"> Favourites</label><select id="sort" aria-label="Sort stocks"><option value="symbol">Symbol</option><option value="gainers">Gainers</option><option value="losers">Losers</option></select></div><div class="scroll"><table><thead><tr><th scope="col">Save</th><th scope="col">Symbol</th><th scope="col">Price</th><th scope="col">Change</th></tr></thead><tbody id="stocks"></tbody></table></div><div class="controls end"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
-<div class="stack"><section class="card" id="detail"><h2 id="symbol">Select a stock</h2><p id="summary" class="muted"></p><canvas id="chart" class="chart" tabindex="0" aria-label="Five-minute candlestick chart. Use arrow keys to read candle values"></canvas><p id="ohlc" class="muted" aria-live="polite"></p></section><section class="card"><h2>Data sources</h2><div id="sources"></div></section><section class="card"><h2>Market news</h2><div id="news" class="muted">Connect the private feed to load permitted news sources.</div></section></div></div></main><footer><div class="frame muted">WibeStocks · NSE market research</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markets | WibeStocks</title>
+<meta name="description" content="Explore NSE-listed stocks and build your personal WibeStocks watchlist.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body class="market-page">
+<header><div class="frame"><a class="brand" href="/"><img src="/icon.svg" alt="">WibeStocks</a><nav aria-label="Main navigation"><a href="/" aria-current="page">Markets</a><a href="/blog/">Insights</a><a href="/about/">About</a></nav></div></header>
+<main class="frame">
+<section class="market-intro">
+<div><p class="eyebrow">INDIAN EQUITIES</p><h1>Markets</h1><p class="muted">Find NSE-listed stocks and build your watchlist.</p></div>
+<label class="market-search"><span>Search stocks</span><input id="search" type="search" placeholder="Search symbol or company" autocomplete="off"></label>
+</section>
+<p class="market-status" id="status" role="status">Loading NSE catalogue…</p>
+<div class="layout market-layout">
+<section class="card market-list" aria-label="Stock directory">
+<div class="market-tabs" aria-label="Stock filters"><button type="button" id="all" aria-pressed="true">All stocks</button><button type="button" id="saved" aria-pressed="false">Watchlist <span id="saved-count">0</span></button></div>
+<div class="market-list-label"><span>Company</span><span>Watchlist</span></div>
+<ul id="stocks" class="company-list"></ul>
+<div class="controls end"><button type="button" id="prev">Previous</button><span id="page"></span><button type="button" id="next">Next</button></div>
+</section>
+<div class="stack">
+<section class="card market-detail" id="detail" tabindex="-1" aria-label="Stock overview">
+<div id="detail-content"><h2>Stock overview</h2><p class="muted">Select a company to see its details.</p></div>
+</section>
+<section class="card market-insights"><h2>Market insights</h2><ul><li><a href="/blog/read-five-minute-candles/">Read five-minute candles <span aria-hidden="true">↗</span></a></li><li><a href="/blog/build-a-watchlist/">Build a watchlist <span aria-hidden="true">↗</span></a></li><li><a href="/blog/check-feed-freshness/">Check market data freshness <span aria-hidden="true">↗</span></a></li></ul></section>
+</div>
+</div>
+</main>
+<footer><div class="frame muted">WibeStocks · NSE market research</div></footer>
+</body>
+</html>
